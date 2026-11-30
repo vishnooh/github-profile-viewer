@@ -22,7 +22,8 @@ const searchForm = document.querySelector(".search-container"),
   externalLinks = document.querySelector("#external-links"),
   repoCount = document.querySelector("#repo-count"),
   followersCount = document.querySelector("#followers-count"),
-  followingCount = document.querySelector("#following-count");
+  followingCount = document.querySelector("#following-count"),
+  repoList = document.querySelector("#repo-list");
 
 // keep Search disabled until there is something to look up
 searchedText.addEventListener("input", function () {
@@ -85,6 +86,16 @@ searchForm.addEventListener("submit", async function (event) {
 
     const topRepos = repos.slice(0, 3);
     console.log(topRepos);
+
+    //set repo empty
+    repoList.textContent = "";
+
+    //set repo list up
+    const repoName = document.createElement("a");
+    repoName.textContent = topRepos[0].name;
+    repoList.appendChild(repoName);
+    repoName.href = topRepos[0].html_url;
+   repoName.className = "repo-name";
 
     loadingState.hidden = true;
     foundState.hidden = false;
