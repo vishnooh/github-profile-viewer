@@ -91,11 +91,16 @@ searchForm.addEventListener("submit", async function (event) {
     repoList.textContent = "";
 
     //set repo list up
-    const repoName = document.createElement("a");
-    repoName.textContent = topRepos[0].name;
-    repoList.appendChild(repoName);
-    repoName.href = topRepos[0].html_url;
-   repoName.className = "repo-name";
+
+    topRepos.forEach(function (repo) {
+      const repoName = document.createElement("a");
+      repoName.textContent = repo.name;
+      repoList.appendChild(repoName);
+      repoName.href = repo.html_url;
+      repoName.className = "repo-name";
+      repoName.target = "_blank";
+      repoName.rel = "noopener noreferrer";
+    });
 
     loadingState.hidden = true;
     foundState.hidden = false;
