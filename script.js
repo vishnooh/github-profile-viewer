@@ -107,10 +107,20 @@ searchForm.addEventListener("submit", async function (event) {
       
       const repoInfo = document.createElement("div");
       repoInfo.className = "repo-info";
+
+      const repoDescription = document.createElement("p");
+      repoDescription.className = "repo-description";
+      repoDescription.textContent = repo.description;
+      repoDescription.hidden = !repo.description;
+
       repoInfo.appendChild(repoName);  //link goes into info box
+      repoInfo.appendChild(repoDescription); //description goes into info box
 
       repoList.appendChild(repoRow); //row goes into the list
       repoRow.appendChild(repoInfo); //info box goes into the row
+
+
+  
     });
 
     loadingState.hidden = true;
