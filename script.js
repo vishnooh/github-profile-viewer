@@ -95,11 +95,22 @@ searchForm.addEventListener("submit", async function (event) {
     topRepos.forEach(function (repo) {
       const repoName = document.createElement("a");
       repoName.textContent = repo.name;
-      repoList.appendChild(repoName);
+ 
       repoName.href = repo.html_url;
       repoName.className = "repo-name";
       repoName.target = "_blank";
       repoName.rel = "noopener noreferrer";
+
+      const repoRow = document.createElement("div");  
+      repoRow.className = "repo-row"; 
+     
+      
+      const repoInfo = document.createElement("div");
+      repoInfo.className = "repo-info";
+      repoInfo.appendChild(repoName);  //link goes into info box
+
+      repoList.appendChild(repoRow); //row goes into the list
+      repoRow.appendChild(repoInfo); //info box goes into the row
     });
 
     loadingState.hidden = true;
