@@ -373,7 +373,7 @@ p {
   display: flex;
   border-bottom: 1px solid var(--cardborder);
   padding: 25px 16px;
-  margin-left: -16px;
+
 }
 
 .repo-info {
