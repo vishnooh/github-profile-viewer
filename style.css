@@ -402,6 +402,7 @@ p {
 .repo-description {
   font-size: 13px;
   font-weight: 400;
+  margin: 12px 0 0;
 }
 
 .repo-row:hover {
